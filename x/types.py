@@ -185,6 +185,6 @@ def validate_int[T](
         try:
             return ty(value)
         except ValueError as err:
-            raise click.BadParameter(str(err), ctx=ctx, param=param)
+            raise click.BadParameter(str(err), ctx=ctx, param=param) from err
 
     return _validate_impl

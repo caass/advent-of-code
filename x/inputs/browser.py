@@ -176,12 +176,12 @@ def validate_browser(
 
     try:
         return Browser(value.lower())
-    except ValueError:
+    except ValueError as err:
         raise click.BadParameter(
             f"Invalid browser: {value}. Must be one of: {', '.join(b.value for b in Browser)}",
             ctx=ctx,
             param=param,
-        )
+        ) from err
 
 
 def get_session_cookie(browser: Browser | None = None) -> str:
