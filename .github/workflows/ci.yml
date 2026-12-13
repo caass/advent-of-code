@@ -27,7 +27,10 @@ jobs:
         run: rustup component add clippy rustfmt
       - name: Get `target_cpu=native` checksum
         id: get-target-cpu-eq-native-checksum
-        run: echo "checksum=$(rustc --print cfg -C target-cpu=native | md5sum | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+        run: |
+          checksum=$(rustc --print cfg -C target-cpu=native |
+            md5sum | awk '{print $1}')
+          echo "checksum=$checksum" >> "$GITHUB_OUTPUT"
       - name: Populate Rust cache
         uses: Swatinem/rust-cache@v2
         with:
@@ -71,7 +74,10 @@ jobs:
 
       - name: Get `target_cpu=native` checksum
         id: get-target-cpu-eq-native-checksum
-        run: echo "checksum=$(rustc --print cfg -C target-cpu=native | md5sum | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+        run: |
+          checksum=$(rustc --print cfg -C target-cpu=native |
+            md5sum | awk '{print $1}')
+          echo "checksum=$checksum" >> "$GITHUB_OUTPUT"
       - name: Populate Rust cache
         uses: Swatinem/rust-cache@v2
         with:
@@ -107,7 +113,10 @@ jobs:
 
       - name: Get `target_cpu=native` checksum
         id: get-target-cpu-eq-native-checksum
-        run: echo "checksum=$(rustc --print cfg -C target-cpu=native | md5sum | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+        run: |
+          checksum=$(rustc --print cfg -C target-cpu=native |
+            md5sum | awk '{print $1}')
+          echo "checksum=$checksum" >> "$GITHUB_OUTPUT"
       - name: Populate Rust cache
         uses: Swatinem/rust-cache@v2
         with:
@@ -141,7 +150,10 @@ jobs:
         run: rustup default ${{ matrix.channel }}
       - name: Get `target_cpu=native` checksum
         id: get-target-cpu-eq-native-checksum
-        run: echo "checksum=$(rustc --print cfg -C target-cpu=native | md5sum | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+        run: |
+          checksum=$(rustc --print cfg -C target-cpu=native |
+            md5sum | awk '{print $1}')
+          echo "checksum=$checksum" >> "$GITHUB_OUTPUT"
       - name: Populate Rust cache
         uses: Swatinem/rust-cache@v2
         with:
