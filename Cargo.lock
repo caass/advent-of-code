@@ -76,6 +76,7 @@ dependencies = [
  "aoc-2023",
  "aoc-2024",
  "aoc-2025",
+ "aoc-2026",
  "aoc-meta",
  "clap",
  "clap-stdin",
@@ -217,6 +218,13 @@ dependencies = [
  "pretty_assertions",
  "rayon",
  "seahash",
+]
+
+[[package]]
+name = "aoc-2026"
+version = "0.1.0"
+dependencies = [
+ "aoc-meta",
 ]
 
 [[package]]

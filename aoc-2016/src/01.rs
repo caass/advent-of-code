@@ -185,7 +185,9 @@ impl FromStr for Turn {
         match s {
             "R" => Ok(Self::Right),
             "L" => Ok(Self::Left),
-            _ => bail!("Can only turn left (L) or right (R), not {s}"),
+            _ => {
+                bail!("Can only turn left (L) or right (R), not {s}");
+            }
         }
     }
 }

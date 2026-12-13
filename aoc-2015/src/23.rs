@@ -202,7 +202,9 @@ impl FromStr for Instruction {
                     .parse()?;
                 Ok(Instruction::JumpIfOne { register, offset })
             }
-            _ => bail!("Unknown instruction `{a}`"),
+            _ => {
+                bail!("Unknown instruction `{a}`");
+            }
         }
     }
 }

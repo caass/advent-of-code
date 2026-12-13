@@ -79,7 +79,9 @@ impl FromStr for Rotation {
         let direction_multiplier = match direction {
             "L" => -1i16,
             "R" => 1,
-            _ => bail!("couldn't parse a direction from {direction}"),
+            _ => {
+                bail!("couldn't parse a direction from {direction}");
+            }
         };
 
         Ok(Self(magnitude.parse::<i16>()? * direction_multiplier))

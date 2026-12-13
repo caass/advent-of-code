@@ -9,7 +9,6 @@ from .types import Context
 @click.group()
 def cli() -> None:
     """Utility CLI for interacting with Advent of Code solutions."""
-    pass
 
 
 # Register all commands

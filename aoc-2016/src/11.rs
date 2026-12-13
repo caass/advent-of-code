@@ -364,7 +364,7 @@ impl FromStr for Column {
             }
 
             let Some((prefix, contains)) = line.split_once(" contains ") else {
-                bail!("expected to find string \"contains\" in {line}")
+                bail!("expected to find string \"contains\" in {line}");
             };
 
             match (i, prefix) {

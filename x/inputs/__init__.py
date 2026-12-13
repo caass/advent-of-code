@@ -14,7 +14,6 @@ def register(cli: click.Group) -> None:
     @cli.group()
     def inputs() -> None:
         """Manage puzzle inputs (download, encrypt, decrypt)."""
-        pass
 
     @inputs.command()
     @click.option(

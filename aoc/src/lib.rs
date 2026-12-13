@@ -11,4 +11,5 @@ pub const AOC: AdventOfCode = AdventOfCode::new()
     .with_year(Year::_2022, aoc_2022::PROBLEMS)
     .with_year(Year::_2023, aoc_2023::PROBLEMS)
     .with_year(Year::_2024, aoc_2024::PROBLEMS)
-    .with_year(Year::_2025, aoc_2025::PROBLEMS);
+    .with_year(Year::_2025, aoc_2025::PROBLEMS)
+    .with_year(Year::_2026, aoc_2026::PROBLEMS);

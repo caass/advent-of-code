@@ -171,9 +171,11 @@ impl FromStr for Character {
                 "Armor" if armor.is_none() => armor = Some(value),
                 "Damage" if damage.is_none() => damage = Some(value),
                 "Hit Points" | "Armor" | "Damage" => {
-                    bail!("Duplicate value for \"{stat}\" in input")
+                    bail!("Duplicate value for \"{stat}\" in input");
                 }
-                other => bail!("Unknown stat \"{other}\" in input"),
+                other => {
+                    bail!("Unknown stat \"{other}\" in input");
+                }
             };
 
             Ok(())

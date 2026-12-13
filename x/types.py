@@ -26,6 +26,7 @@ class Year(enum.IntEnum):
     TwentyTwentyThree = 2023
     TwentyTwentyFour = 2024
     TwentyTwentyFive = 2025
+    TwentyTwentySix = 2026
 
     def __str__(self) -> str:
         return str(self.value)

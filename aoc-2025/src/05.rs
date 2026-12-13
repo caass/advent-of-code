@@ -64,7 +64,7 @@ impl FromStr for Ingredients {
                     .par_lines()
                     .map(|line| {
                         let Some((start, end)) = line.split_once('-') else {
-                            bail!("unable to split ingredient range")
+                            bail!("unable to split ingredient range");
                         };
 
                         Ok(start.parse()?..=end.parse()?)

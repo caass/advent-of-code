@@ -72,7 +72,7 @@ impl FromStr for StorageCluster {
             .collect::<Result<Vec<PositionedNode>>>()?;
 
         if !found_empty {
-            bail!("cannot move target data")
+            bail!("cannot move target data");
         }
 
         let target_idx = nodes
@@ -103,17 +103,17 @@ impl FromStr for PositionedNode {
         const LINE_PREFIX: &str = "/dev/grid/node-";
 
         let Some((before, after)) = line.split_at_checked(LINE_PREFIX.len()) else {
-            bail!("line \"{line}\" was too short or missing prefix \"{LINE_PREFIX}\"")
+            bail!("line \"{line}\" was too short or missing prefix \"{LINE_PREFIX}\"");
         };
 
         if before != LINE_PREFIX {
-            bail!("unexpected characters at start of line \"{line}\" (expected \"{LINE_PREFIX}\"")
+            bail!("unexpected characters at start of line \"{line}\" (expected \"{LINE_PREFIX}\"");
         }
 
         let Some([coords, _size, used, available, _use_percent]) =
             after.split_ascii_whitespace().collect_array()
         else {
-            bail!("failed to split line \"{line}\" into components")
+            bail!("failed to split line \"{line}\" into components");
         };
 
         let Some((x, y)) = coords.split_once("-") else {

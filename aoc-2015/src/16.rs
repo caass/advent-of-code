@@ -48,8 +48,12 @@ impl Aunts {
             .as_slice()
         {
             [sue] => Ok(sue),
-            [] => bail!("No sues matched filter"),
-            _ => bail!("Multiple sues matched filter"),
+            [] => {
+                bail!("No sues matched filter");
+            }
+            _ => {
+                bail!("Multiple sues matched filter");
+            }
         }
     }
 }

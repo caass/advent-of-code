@@ -30,7 +30,7 @@ struct PackingList {
 impl PackingList {
     fn pack(&self, num_compartments: usize) -> Result<PackingList> {
         if !self.weight().is_multiple_of(num_compartments) {
-            bail!("Cannot balance packages")
+            bail!("Cannot balance packages");
         };
 
         let target_weight = self.weight() / num_compartments;

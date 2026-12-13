@@ -113,7 +113,7 @@ impl FromStr for Grid {
                     }
 
                     if grid.row_len != row_len {
-                        bail!("row {i} had length {row_len} (expected {})", grid.row_len)
+                        bail!("row {i} had length {row_len} (expected {})", grid.row_len);
                     }
 
                     for res in row {

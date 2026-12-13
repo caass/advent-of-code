@@ -26,7 +26,7 @@ impl Playground {
     fn connect_n<const N: usize>(mut self) -> Result<u64> {
         for _ in 0..N {
             let Some((a, b)) = self.junction_pairs.pop() else {
-                bail!("fewer than {N} possible connections")
+                bail!("fewer than {N} possible connections");
             };
 
             self.circuits.union(a, b);
@@ -120,7 +120,7 @@ impl FromStr for Coordinate {
 
     fn from_str(s: &str) -> Result<Self> {
         let Some([x, y, z]) = s.split(',').collect_array() else {
-            bail!("unable to split input into coordinates")
+            bail!("unable to split input into coordinates");
         };
 
         Ok(Coordinate {

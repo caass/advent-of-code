@@ -81,7 +81,7 @@ impl<G: Goal> Factory<G> {
                 }
                 Destination::Output(id) => {
                     if self.outputs.insert(id, chip).is_some() {
-                        bail!("inserted microchip into already-full output")
+                        bail!("inserted microchip into already-full output");
                     }
                 }
             }
@@ -140,7 +140,9 @@ impl Robot {
         self.hands = match self.hands {
             Hands::Empty => Hands::PartiallyFull(a),
             Hands::PartiallyFull(b) => Hands::Full(Comparison::new(a, b)?),
-            Hands::Full(_) => bail!("tried to hold a third microchip"),
+            Hands::Full(_) => {
+                bail!("tried to hold a third microchip");
+            }
         };
 
         Ok(())

@@ -48,7 +48,9 @@ pub const SECURITY_THROUGH_OBSCURITY: Problem = Problem::solved(
                 || Ok(None),
                 |a, b| match (a, b) {
                     (Err(e), _) | (_, Err(e)) => Err(e),
-                    (Ok(Some(_)), Ok(Some(_))) => bail!("found two rooms with northpole objects"),
+                    (Ok(Some(_)), Ok(Some(_))) => {
+                        bail!("found two rooms with northpole objects");
+                    }
                     (Ok(Some(sector)), _) | (_, Ok(Some(sector))) => Ok(Some(sector)),
                     (Ok(None), Ok(None)) => Ok(None),
                 },

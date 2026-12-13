@@ -22,6 +22,7 @@ pub enum Year {
     _2023,
     _2024,
     _2025,
+    _2026,
 }
 
 impl AsRef<Path> for Year {
@@ -38,13 +39,14 @@ impl AsRef<Path> for Year {
             Year::_2023 => "2023",
             Year::_2024 => "2024",
             Year::_2025 => "2025",
+            Year::_2026 => "2026",
         })
     }
 }
 
 impl Year {
     pub const FIRST: u16 = Year::_2015.as_u16();
-    pub const LAST: u16 = Year::_2025.as_u16();
+    pub const LAST: u16 = Year::_2026.as_u16();
 
     /// Returns a u16 represenation of `Self` guaranteed to be between [`FIRST_YEAR`] and [`LAST_YEAR`].
     #[inline]
@@ -67,7 +69,8 @@ impl Year {
             2023 => Ok(Year::_2023),
             2024 => Ok(Year::_2024),
             2025 => Ok(Year::_2025),
-            2026.. => Err(FromU16Error::Late(year)),
+            2026 => Ok(Year::_2026),
+            2027.. => Err(FromU16Error::Late(year)),
         }
     }
 
