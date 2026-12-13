@@ -57,7 +57,7 @@ class Browser(StrEnum):
         except (OSError, browser_cookie3.BrowserCookieError) as e:
             # Expected errors: browser not installed, cookies inaccessible, etc.
             logger.debug("Could not get cookies from %s: %s", self.value, e)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             # Unexpected errors: log them for debugging but don't crash
             logger.warning(
                 "Unexpected error getting cookies from %s: %s", self.value, e
@@ -91,7 +91,8 @@ class Browser(StrEnum):
     def _default_macos() -> Browser | None:
         """Detect default browser on macOS using LaunchServices."""
         try:
-            from LaunchServices import LSCopyDefaultHandlerForURLScheme  # type: ignore[import-not-found]
+            # PyObjC exposes this dynamically and does not provide static stubs.
+            from LaunchServices import LSCopyDefaultHandlerForURLScheme  # type: ignore[import-not-found]  # ty: ignore[missing-module-member]
 
             bundle_id = LSCopyDefaultHandlerForURLScheme("https")
             if bundle_id:
@@ -141,11 +142,11 @@ class Browser(StrEnum):
             import winreg
 
             # Query the ProgId for the default HTTP handler
-            with winreg.OpenKey(  # pyright: ignore[reportAttributeAccessIssue]
-                winreg.HKEY_CURRENT_USER,  # pyright: ignore[reportAttributeAccessIssue]
+            with winreg.OpenKey(  # pyright: ignore[reportAttributeAccessIssue]  # ty: ignore[missing-attribute]
+                winreg.HKEY_CURRENT_USER,  # pyright: ignore[reportAttributeAccessIssue]  # ty: ignore[missing-attribute]
                 r"Software\Microsoft\Windows\Shell\Associations\UrlAssociations\http\UserChoice",
             ) as key:
-                prog_id, _ = winreg.QueryValueEx(key, "ProgId")  # pyright: ignore[reportAttributeAccessIssue]
+                prog_id, _ = winreg.QueryValueEx(key, "ProgId")  # pyright: ignore[reportAttributeAccessIssue]  # ty: ignore[missing-attribute]
                 prog_id = prog_id.lower()
 
                 if "firefox" in prog_id:
