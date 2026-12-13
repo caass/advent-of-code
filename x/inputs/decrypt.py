@@ -42,9 +42,11 @@ def decrypt_inputs() -> None:
     decrypted_data = pyrage.decrypt(encrypted_data, [identity])
 
     # Decompress and extract
-    with gzip.GzipFile(fileobj=io.BytesIO(decrypted_data)) as gz:
-        with tarfile.open(fileobj=gz, mode="r:") as tar:
-            # Extract to ROOT_DIR since the archive contains ./target/inputs
-            tar.extractall(ROOT_DIR, filter="data")
+    with (
+        gzip.GzipFile(fileobj=io.BytesIO(decrypted_data)) as gz,
+        tarfile.open(fileobj=gz, mode="r:") as tar,
+    ):
+        # Extract to ROOT_DIR since the archive contains ./target/inputs
+        tar.extractall(ROOT_DIR, filter="data")
 
     click.echo(f"Decrypted inputs to {INPUTS_DIR}")
