@@ -25,21 +25,21 @@ edition = "2024"
 license = "PPL"
 
 [workspace.dependencies]
-aoc-2015 = { path = "aoc-2015" }
-aoc-2016 = { path = "aoc-2016" }
-aoc-2017 = { path = "aoc-2017" }
-aoc-2018 = { path = "aoc-2018" }
-aoc-2019 = { path = "aoc-2019" }
-aoc-2020 = { path = "aoc-2020" }
-aoc-2021 = { path = "aoc-2021" }
-aoc-2022 = { path = "aoc-2022" }
-aoc-2023 = { path = "aoc-2023" }
-aoc-2024 = { path = "aoc-2024" }
-aoc-2025 = { path = "aoc-2025" }
-aoc-2026 = { path = "aoc-2026" }
-aoc-common = { path = "aoc-common" }
-aoc-meta = { path = "aoc-meta" }
-aoc-test = { path = "aoc-test" }
+aoc-2015.path = "aoc-2015"
+aoc-2016.path = "aoc-2016"
+aoc-2017.path = "aoc-2017"
+aoc-2018.path = "aoc-2018"
+aoc-2019.path = "aoc-2019"
+aoc-2020.path = "aoc-2020"
+aoc-2021.path = "aoc-2021"
+aoc-2022.path = "aoc-2022"
+aoc-2023.path = "aoc-2023"
+aoc-2024.path = "aoc-2024"
+aoc-2025.path = "aoc-2025"
+aoc-2026.path = "aoc-2026"
+aoc-common.path = "aoc-common"
+aoc-meta.path = "aoc-meta"
+aoc-test.path = "aoc-test"
 
 bitvec = "1.1.1"
 clap = { version = "4.6.10", features = ["derive"] }
@@ -64,7 +64,6 @@ petgraph = { version = "0.8.3", features = ["rayon"] }
 pretty_assertions = "1.4.1"
 rayon = "1.12.0"
 regex = "1.13.2"
-reqwest = { version = "0.13.5", features = ["cookies"] }
 seahash = "4.1.0"
 serde_json = "1.0.157"
 thiserror = "2.0.21"
