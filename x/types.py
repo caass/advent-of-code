@@ -64,6 +64,8 @@ class Year(enum.IntEnum):
         Returns None if the suite name doesn't match the expected pattern.
         """
         # Expected format: "aoc-YYYY::YYYY"
+        if suite.name is None:
+            return None
         parts = suite.name.split("::")
         if len(parts) != 2:
             return None
