@@ -3,3 +3,7 @@ profile.json.gz
 **/__pycache__/**
 .direnv/**
 
+
+# rendered from .env.tpl by .envrc (contains secrets)
+.env
+.env.tmp

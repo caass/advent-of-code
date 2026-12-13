@@ -1,8 +1,10 @@
 """CLI tool for managing Advent of Code solutions."""
 
 import click
+from dotenv import load_dotenv
 
 from . import bench, completion, inputs, profile, run, test
+from .paths import ROOT_DIR
 from .types import Context
 
 
@@ -22,6 +24,10 @@ test.register(cli)
 
 def main(args: list[str]) -> None:
     """Entry point for the CLI."""
+    # Secrets (AOC_INPUTS_*) live in the gitignored .env at the repo root.
+    # Variables already set in the environment take precedence over the file.
+    load_dotenv(ROOT_DIR / ".env")
+
     extra_args: list[str] = []
 
     if "--" in args:
