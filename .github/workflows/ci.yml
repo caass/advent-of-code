@@ -162,11 +162,15 @@ jobs:
       - name: Print available CPUs
         run: python -c "import os; print(f'Available CPUs {os.cpu_count()}')"
       - name: Run benchmarks (${{ matrix.threads }} threads)
-        run: uv run ./x.py bench -- --threads=${{ matrix.threads }} | tee bench-results.txt
+        run: >-
+          uv run ./x.py bench -- --threads=${{ matrix.threads }}
+          | tee bench-results.txt
         env:
           AOC_INPUTS_SECRET: ${{ secrets.AOC_INPUTS_SECRET }}
       - name: Upload benchmark results
         uses: actions/upload-artifact@v4
         with:
-          name: bench-${{ matrix.os }}-${{ matrix.channel }}-threads-${{ matrix.threads }}
+          name: >-
+            ${{ format('bench-{0}-{1}-threads-{2}', matrix.os,
+              matrix.channel, matrix.threads) }}
           path: bench-results.txt
