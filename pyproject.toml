@@ -1,16 +1,16 @@
 [project]
 dependencies = [
     "browser-cookie3>=0.20.1",
-    "click>=8.3.1",
-    "httpx>=0.28.1",
-    "junitparser>=4.0.2",
-    "py-markdown-table>=1.3.0",
-    "pyrage>=1.3.0",
-    "pyobjc-framework-LaunchServices>=11.0; sys_platform == 'darwin'",
-    "tomli>=2.3.0",
-    "tomli-w>=1.2.0",
-    "yaspin>=3.4.0",
+    "click>=8.5.1",
+    "httpx>=0.29.0",
+    "junitparser>=5.0.3",
+    "py-markdown-table>=2.0.0",
+    "pyobjc-framework-LaunchServices>=13.1; sys_platform == 'darwin'",
+    "pyrage>=1.4.0",
     "python-dotenv>=1.2.4",
+    "tomli>=2.5.0",
+    "tomli-w>=1.2.0",
+    "yaspin>=3.5.1",
 ]
 description = "Utility CLI for interacting with Advent of Code"
 name = "x"
@@ -19,7 +19,7 @@ version = "0.1.0"
 
 [dependency-groups]
 dev = [
-    "ruff>=0.14.8",
-    "pyrage-stubs>=1.3.1",
+    "pyrage-stubs>=1.4.0",
+    "ruff>=0.17.7",
     "ty>=1.4.0",
 ]
