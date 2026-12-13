@@ -1,3 +1,5 @@
 use aoc_meta::PROBLEMS;
 
-PROBLEMS! {}
+PROBLEMS! {
+    01 => DUSTY_SHED,
+}

@@ -225,6 +225,10 @@ name = "aoc-2026"
 version = "0.1.0"
 dependencies = [
  "aoc-meta",
+ "aoc-test",
+ "eyre",
+ "nohash-hasher",
+ "pretty_assertions",
 ]
 
 [[package]]

@@ -6,3 +6,9 @@ license.workspace = true
 
 [dependencies]
 aoc-meta.workspace = true
+eyre.workspace = true
+nohash-hasher.workspace = true
+
+[dev-dependencies]
+aoc-test.workspace = true
+pretty_assertions.workspace = true
