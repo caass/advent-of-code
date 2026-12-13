@@ -34,8 +34,10 @@ def decrypt_inputs() -> None:
     identity = pyrage.x25519.Identity.from_str(secret.strip())
 
     # Read and decrypt the archive
-    with open(INPUTS_ARCHIVE, "rb") as f:
-        encrypted_data = f.read()
+    try:
+        encrypted_data = INPUTS_ARCHIVE.read_bytes()
+    except OSError as err:
+        raise click.ClickException(f"Cannot read encrypted inputs: {err}") from err
 
     decrypted_data = pyrage.decrypt(encrypted_data, [identity])
 
