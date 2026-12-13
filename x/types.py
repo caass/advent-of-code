@@ -1,5 +1,7 @@
 """Shared types and utilities for the x.py CLI tool."""
 
+from __future__ import annotations
+
 import enum
 import typing as t
 from dataclasses import dataclass, field
@@ -37,26 +39,26 @@ class Year(enum.IntEnum):
             return 12
         return 25
 
-    def days(self) -> t.Iterator["Day"]:
+    def days(self) -> t.Iterator[Day]:
         """Iterate over all days for this year's AoC event."""
         return Day.up_to(self.num_days())
 
     @classmethod
-    def up_to(cls, year: "Year") -> t.Iterator["Year"]:
+    def up_to(cls, year: Year) -> t.Iterator[Year]:
         """Iterate over all years from 2015 up to and including the given year."""
         for y in cls:
             if y <= year:
                 yield y
 
     @classmethod
-    def before(cls, year: "Year") -> t.Iterator["Year"]:
+    def before(cls, year: Year) -> t.Iterator[Year]:
         """Iterate over all years from 2015 up to but not including the given year."""
         for y in cls:
             if y < year:
                 yield y
 
     @staticmethod
-    def from_test_suite(suite: TestSuite) -> "Year | None":
+    def from_test_suite(suite: TestSuite) -> Year | None:
         """Extract the year from a JUnit test suite name like 'aoc-2024::2024'.
 
         Returns None if the suite name doesn't match the expected pattern.
@@ -118,7 +120,7 @@ class Day(enum.IntEnum):
         return str(self.value)
 
     @classmethod
-    def up_to(cls, n: int) -> t.Iterator["Day"]:
+    def up_to(cls, n: int) -> t.Iterator[Day]:
         """Iterate over days from 1 up to and including n."""
         for day in cls:
             if day <= n:

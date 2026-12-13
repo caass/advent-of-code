@@ -1,14 +1,16 @@
 """Browser detection and session cookie retrieval for AoC."""
 
+from __future__ import annotations
+
 import logging
 import platform
 import subprocess
 import typing as t
 from enum import StrEnum
+from http.cookiejar import CookieJar
 
 import browser_cookie3
 import click
-from http.cookiejar import CookieJar
 
 logger = logging.getLogger(__name__)
 
@@ -86,7 +88,7 @@ class Browser(StrEnum):
         return None
 
     @staticmethod
-    def _default_macos() -> "Browser | None":
+    def _default_macos() -> Browser | None:
         """Detect default browser on macOS using LaunchServices."""
         try:
             from LaunchServices import LSCopyDefaultHandlerForURLScheme  # type: ignore[import-not-found]
@@ -109,7 +111,7 @@ class Browser(StrEnum):
         return None
 
     @staticmethod
-    def _default_linux() -> "Browser | None":
+    def _default_linux() -> Browser | None:
         """Detect default browser on Linux using xdg-settings."""
         try:
             result = subprocess.run(
@@ -133,7 +135,7 @@ class Browser(StrEnum):
         return None
 
     @staticmethod
-    def _default_windows() -> "Browser | None":
+    def _default_windows() -> Browser | None:
         """Detect default browser on Windows using the registry."""
         try:
             import winreg
