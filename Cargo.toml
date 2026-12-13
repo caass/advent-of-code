@@ -41,35 +41,35 @@ aoc-common = { path = "aoc-common" }
 aoc-meta = { path = "aoc-meta" }
 aoc-test = { path = "aoc-test" }
 
-bitvec = "1.0.1"
-clap = { version = "4.5.53", features = ["derive"] }
-clap-stdin = "0.8.0"
+bitvec = "1.1.1"
+clap = { version = "4.6.10", features = ["derive"] }
+clap-stdin = "1.0.0"
 dashmap = "7.0.0-rc2"
-deranged = "0.5.5"
+deranged = "0.5.9"
 disjoint-sets = "0.4.2"
 divan = "0.1.21"
-either = "1.15.0"
+either = "1.19.0"
 enum-iterator = "2.3.0"
-enum-map = "2.7.3"
-eyre = "0.6.12"
+enum-map = "3.1.0"
+eyre = "0.6.14"
 fnv = "1.0.7"
-itertools = "0.14.0"
-itoa = "1.0.16"
-md-5 = "0.11.0-rc.3"
-memchr = "2.7.6"
+itertools = "0.15.0"
+itoa = "1.0.19"
+md-5 = "0.11.0"
+memchr = "2.8.4"
 nohash-hasher = "0.2.0"
-pastey = "0.2.1"
+pastey = "0.2.3"
 pathsep = "0.1.1"
 petgraph = { version = "0.8.3", features = ["rayon"] }
 pretty_assertions = "1.4.1"
-rayon = "1.11.0"
-regex = "1.12.2"
-reqwest = { version = "0.12.24", features = ["cookies"] }
+rayon = "1.12.0"
+regex = "1.13.2"
+reqwest = { version = "0.13.5", features = ["cookies"] }
 seahash = "4.1.0"
-serde_json = "1.0.146"
-thiserror = "2.0.17"
-tinystr = { version = "0.8.2", features = ["std"] }
-tinyvec = { version = "1.10.0", features = ["latest_stable_rust"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+tinystr = { version = "0.8.5", features = ["std"] }
+tinyvec = { version = "1.13.3", features = ["latest_stable_rust"] }
 void = "1.0.2"
-wide = "1.1.1"
-winnow = { version = "0.7.14", features = ["simd"] }
+wide = "1.7.1"
+winnow = { version = "1.0.5", features = ["simd"] }
