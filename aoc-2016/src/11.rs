@@ -307,8 +307,8 @@ impl Column {
         let to = self.floors[usize::from(to_idx.get())];
 
         (0..from.len())
-            .tuple_combinations()
-            .map(|(a, b)| (a, Some(b)))
+            .array_combinations()
+            .map(|[a, b]| (a, Some(b)))
             .chain((0..from.len()).map(|a| (a, None)))
             .filter_map(move |(a, maybe_b)| {
                 let mut from = from;

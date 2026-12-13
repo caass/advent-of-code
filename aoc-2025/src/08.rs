@@ -17,7 +17,7 @@ pub const PLAYGROUND: Problem = Problem::solved(
 #[derive(Debug, Clone)]
 struct Playground {
     circuits: UnionFind<u16>,
-    junction_pairs: Vec<(u16, u16)>,
+    junction_pairs: Vec<[u16; 2]>,
     coords: HashMap<u16, Coordinate, BuildNoHashHasher<u16>>,
 }
 
@@ -25,7 +25,7 @@ impl Playground {
     // Returns the product of the size of the three largest circuits after making N connections
     fn connect_n<const N: usize>(mut self) -> Result<u64> {
         for _ in 0..N {
-            let Some((a, b)) = self.junction_pairs.pop() else {
+            let Some([a, b]) = self.junction_pairs.pop() else {
                 bail!("fewer than {N} possible connections");
             };
 
@@ -53,7 +53,7 @@ impl Playground {
         let (mut a, mut b) = (0, 0);
 
         while num_independent_circuits > 1 {
-            (a, b) = self
+            [a, b] = self
                 .junction_pairs
                 .pop()
                 .ok_or_eyre("impossible to make a complete circuit")?;
@@ -87,10 +87,10 @@ impl FromStr for Playground {
             coords.insert(circuits.alloc(), coord);
         }
 
-        let mut junction_pairs = coords.keys().copied().tuple_combinations().collect_vec();
+        let mut junction_pairs = coords.keys().copied().array_combinations().collect_vec();
 
         junction_pairs
-            .sort_unstable_by_key(|(a, b)| Reverse(coords[a].distance_squared(&coords[b])));
+            .sort_unstable_by_key(|[a, b]| Reverse(coords[a].distance_squared(&coords[b])));
 
         Ok(Self {
             circuits,

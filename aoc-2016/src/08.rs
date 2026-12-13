@@ -44,8 +44,8 @@ struct Screen<const W: usize, const H: usize>([[bool; H]; W]);
 impl<const W: usize, const H: usize> Display for Screen<W, H> {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         for y in 0..H {
-            for x in 0..W {
-                f.write_char(if self.0[x][y] { '#' } else { '.' })?;
+            for col in &self.0 {
+                f.write_char(if col[y] { '#' } else { '.' })?;
             }
 
             if y < H - 1 {
@@ -141,15 +141,13 @@ impl<const W: usize, const H: usize> From<[[bool; H]; W]> for Screen<W, H> {
 
 impl<const W: usize> Screen<W, 6> {
     fn message(&self) -> Result<String> {
-        let chunks = self.0.chunks_exact(5);
-        if !chunks.remainder().is_empty() {
+        let (chunks, remainder) = self.0.as_chunks();
+        if !remainder.is_empty() {
             bail!("Grid width isn't a multiple of 5, cannot read message!");
         }
 
         let mut message = String::with_capacity(chunks.len());
-        for chunk in chunks {
-            // Safety: the chunks are created with length of exactly 5
-            let grid: [[bool; 6]; 5] = unsafe { chunk.try_into().unwrap_unchecked() };
+        for &grid in chunks {
             let letter = Screen::from(grid).letter()?;
             message.push(letter);
         }

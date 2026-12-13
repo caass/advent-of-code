@@ -133,7 +133,7 @@ impl Display for Problem {
             f.write_char('\n')?;
         }
 
-        writeln!(f, "{}\n", &self.op)
+        writeln!(f, "{}\n", self.op)
     }
 }
 

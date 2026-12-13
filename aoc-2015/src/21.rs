@@ -231,11 +231,11 @@ fn loadouts() -> impl ParallelIterator<Item = Loadout> {
                 .copied()
                 .map(Some)
                 .chain([None, None])
-                .tuple_combinations()
-                .map(move |(ring1, ring2)| Loadout {
+                .array_combinations()
+                .map(move |rings| Loadout {
                     weapon,
                     armor,
-                    rings: [ring1, ring2],
+                    rings,
                 })
         })
 }

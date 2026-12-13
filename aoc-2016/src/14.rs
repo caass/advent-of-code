@@ -15,9 +15,7 @@ pub const ONE_TIME_PAD: Problem =
         sixty_fourth_key(input, HashInfo::stretched)
     });
 
-const HEX: [u8; 16] = [
-    b'0', b'1', b'2', b'3', b'4', b'5', b'6', b'7', b'8', b'9', b'a', b'b', b'c', b'd', b'e', b'f',
-];
+const HEX: [u8; 16] = *b"0123456789abcdef";
 
 fn sixty_fourth_key<F>(salt: &str, f: F) -> Result<usize>
 where
