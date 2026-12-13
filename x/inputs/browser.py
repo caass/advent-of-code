@@ -114,6 +114,7 @@ class Browser(StrEnum):
         try:
             result = subprocess.run(
                 ["xdg-settings", "get", "default-web-browser"],
+                check=False,
                 capture_output=True,
                 text=True,
             )

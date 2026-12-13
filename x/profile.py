@@ -28,6 +28,7 @@ def profile_solution(
     # Build with profiling profile
     build_result = subprocess.run(
         ["cargo", "build", "--profile=profiling", "--package", "aoc"],
+        check=False,
         stdin=sys.stdin,
         stdout=sys.stdout,
         stderr=sys.stderr,
@@ -51,6 +52,7 @@ def profile_solution(
 
     return subprocess.run(
         args=args,
+        check=False,
         stdin=sys.stdin,
         stdout=sys.stdout,
         stderr=sys.stderr,

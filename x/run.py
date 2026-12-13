@@ -41,6 +41,7 @@ def run_solution(
 
     return subprocess.run(
         args=args,
+        check=False,
         stdin=sys.stdin,
         stdout=sys.stdout,
         stderr=sys.stderr,

@@ -60,6 +60,7 @@ def run_benchmarks(
     click.echo(" ".join(args))
     return subprocess.run(
         args=args,
+        check=False,
         stdin=sys.stdin,
         stdout=sys.stdout,
         stderr=sys.stderr,
