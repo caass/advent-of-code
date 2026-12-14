@@ -9,6 +9,7 @@ aoc-meta.workspace = true
 enum-iterator.workspace = true
 eyre.workspace = true
 nohash-hasher.workspace = true
+rayon.workspace = true
 
 [dev-dependencies]
 aoc-test.workspace = true

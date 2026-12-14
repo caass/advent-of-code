@@ -230,6 +230,7 @@ dependencies = [
  "eyre",
  "nohash-hasher",
  "pretty_assertions",
+ "rayon",
 ]
 
 [[package]]
