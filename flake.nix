@@ -70,6 +70,7 @@
             ];
 
             UV_PYTHON = "${python}/bin/python3";
+            UV_PYTHON_PREFERENCE = "only-system";
             UV_PYTHON_DOWNLOADS = "never";
 
             # Python dev tools (ruff, ty, ...) come from the dev group in
