@@ -2,4 +2,5 @@ use aoc_meta::PROBLEMS;
 
 PROBLEMS! {
     01 => DUSTY_SHED,
+    02 => FULMINATING_FARMLAND
 }

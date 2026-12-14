@@ -226,6 +226,7 @@ version = "0.1.0"
 dependencies = [
  "aoc-meta",
  "aoc-test",
+ "enum-iterator",
  "eyre",
  "nohash-hasher",
  "pretty_assertions",

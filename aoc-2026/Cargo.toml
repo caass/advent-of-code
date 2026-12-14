@@ -6,6 +6,7 @@ license.workspace = true
 
 [dependencies]
 aoc-meta.workspace = true
+enum-iterator.workspace = true
 eyre.workspace = true
 nohash-hasher.workspace = true
 
