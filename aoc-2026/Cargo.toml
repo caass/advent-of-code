@@ -6,10 +6,12 @@ license.workspace = true
 
 [dependencies]
 aoc-meta.workspace = true
+deranged.workspace = true
 enum-iterator.workspace = true
 eyre.workspace = true
 nohash-hasher.workspace = true
 rayon.workspace = true
+winnow.workspace = true
 
 [dev-dependencies]
 aoc-test.workspace = true

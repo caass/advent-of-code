@@ -226,11 +226,13 @@ version = "0.1.0"
 dependencies = [
  "aoc-meta",
  "aoc-test",
+ "deranged",
  "enum-iterator",
  "eyre",
  "nohash-hasher",
  "pretty_assertions",
  "rayon",
+ "winnow",
 ]
 
 [[package]]
