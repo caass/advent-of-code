@@ -1,0 +1,43 @@
+name: Set up CI environment
+description: Install Lix and restore the caches needed by CI
+
+inputs:
+  cache-uv:
+    description: Restore and save the uv package cache
+    default: "true"
+  cache-rust:
+    description: Restore and save the Rust dependency cache
+    default: "true"
+  rust-cache-group:
+    description: Share a Rust cache between jobs with the same build profile
+    default: default
+
+runs:
+  using: composite
+  steps:
+    - name: Install Lix
+      # v2026-06-15
+      uses: "samueldr/lix-gha-installer-action@\
+        a0fee77b2a98bb7c5c0ed7ae6d6ad4903dbdad0d"
+
+    - name: Cache uv packages
+      if: ${{ inputs.cache-uv == 'true' }}
+      uses: actions/cache@v6
+      with:
+        path: ${{ env.UV_CACHE_DIR }}
+        key: >-
+          uv-${{ runner.os }}-${{ runner.arch }}-${{
+          hashFiles('flake.lock', 'uv.lock') }}
+        restore-keys: |
+          uv-${{ runner.os }}-${{ runner.arch }}-
+
+    - name: Cache Rust dependencies
+      if: ${{ inputs.cache-rust == 'true' }}
+      uses: Swatinem/rust-cache@v2
+      with:
+        cmd-format: nix develop --no-update-lock-file -c {0}
+        workspaces: . -> target/cargo
+        cache-bin: "false"
+        shared-key: >-
+          ${{ inputs.rust-cache-group }}-${{
+          hashFiles('flake.nix', 'flake.lock', 'Cargo.toml') }}
