@@ -16,9 +16,9 @@ runs:
   using: composite
   steps:
     - name: Install Lix
-      # v2026-06-15
+      # Post-release fix: update the installer's cache action to Node 24.
       uses: "samueldr/lix-gha-installer-action@\
-        a0fee77b2a98bb7c5c0ed7ae6d6ad4903dbdad0d"
+        38852f089fdd2f5aabeec42c59c8d180bb8a15e9"
 
     - name: Cache uv packages
       if: ${{ inputs.cache-uv == 'true' }}

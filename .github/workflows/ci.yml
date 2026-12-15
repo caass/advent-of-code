@@ -18,7 +18,7 @@ jobs:
     name: Lint (Rust)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: ./.github/actions/setup-ci
         with:
           cache-uv: "false"
@@ -34,7 +34,7 @@ jobs:
     name: Lint (Python)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: ./.github/actions/setup-ci
         with:
           cache-rust: "false"
@@ -50,7 +50,7 @@ jobs:
     needs: [lint-rust, lint-python]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: ./.github/actions/setup-ci
         with:
           rust-cache-group: test
@@ -64,7 +64,7 @@ jobs:
     needs: [lint-rust, lint-python]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: ./.github/actions/setup-ci
         with:
           rust-cache-group: bench
@@ -81,7 +81,7 @@ jobs:
       matrix:
         threads: [0, 1, 4]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: ./.github/actions/setup-ci
         with:
           rust-cache-group: bench
@@ -94,7 +94,7 @@ jobs:
         env:
           AOC_INPUTS_SECRET: ${{ secrets.AOC_INPUTS_SECRET }}
       - name: Upload benchmark results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: bench-linux-threads-${{ matrix.threads }}
           path: bench-results.txt
