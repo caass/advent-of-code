@@ -10,6 +10,7 @@ deranged.workspace = true
 enum-iterator.workspace = true
 eyre.workspace = true
 nohash-hasher.workspace = true
+petgraph.workspace = true
 rayon.workspace = true
 winnow.workspace = true
 

@@ -230,6 +230,7 @@ dependencies = [
  "enum-iterator",
  "eyre",
  "nohash-hasher",
+ "petgraph",
  "pretty_assertions",
  "rayon",
  "winnow",
