@@ -4,12 +4,12 @@ use std::{
     str::FromStr,
 };
 
+use ahash::AHasher;
 use dashmap::DashMap;
 use eyre::{Report, Result, eyre};
 
 use aoc_meta::Problem;
 use itertools::Itertools;
-use seahash::SeaHasher;
 
 pub const LABORATORIES: Problem = Problem::solved(
     &|input| input.parse().map(Manifold::count_splits),
@@ -98,7 +98,7 @@ impl Manifold {
         &self,
         row: usize,
         col: usize,
-        cache: &DashMap<(usize, usize), u64, BuildHasherDefault<SeaHasher>>,
+        cache: &DashMap<(usize, usize), u64, BuildHasherDefault<AHasher>>,
     ) -> u64 {
         if let Some(n) = cache.get(&(row, col)).as_deref().copied() {
             return n;
