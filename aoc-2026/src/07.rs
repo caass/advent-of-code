@@ -5,37 +5,184 @@ use std::io::{BufWriter, Write};
 use ahash::AHashMap;
 use aoc_common::{TryFromStr, TryParse};
 use aoc_meta::Problem;
-use eyre::{OptionExt, Report, Result, eyre};
+use eyre::{OptionExt, Report, Result};
+use petgraph::prelude::*;
+use petgraph::visit::Reversed;
 
 pub const LAVA_FLOWS: Problem = Problem::solved(
     &|input| {
         input
-            .try_parse::<Instructions>()?
-            .coordinates_of("SHOVEL")?
+            .try_parse::<Instructions2>()?
+            .coordinates_of("SHOVEL")
             .ok_or_eyre("no coordinates for \"SHOVEL\"")
     },
     &|input| {
-        let mut inst = input.try_parse::<Instructions>()?;
+        let mut inst = input.try_parse::<Instructions2>()?;
         inst.normalize();
         let f = File::create("points.csv")?;
         let mut writer = BufWriter::new(f);
         writeln!(&mut writer, "name,x,y")?;
 
-        for (name, Coordinates(x, y)) in inst.absolute {
+        let mut unresolved = 0;
+        for (&name, &idx) in inst.nodes.iter() {
+            let Some(Coordinates(x, y)) = inst.g[idx] else {
+                unresolved += 1;
+                continue;
+            };
+
             writeln!(&mut writer, "{name},{x},{y}")?;
         }
 
         writer.flush()?;
-        eprintln!("{} unresolved", inst.relative.len());
+        eprintln!("{unresolved} unresolved");
         Ok::<_, Report>("points.csv")
     },
 );
 
 #[derive(Debug, PartialEq, Eq)]
+enum Edge {
+    /// Indicates that the target node can be computed by applying the contained offset to the source node.
+    Relative { x: isize, y: isize },
+    /// Indicates that the target node can be computed by finding the midpoint between the source node and `opposite`.
+    Between { opposite: NodeIndex<u16> },
+    /// Indicates that the target node can be computed by doubling the distance between the source node and `midpoint`.
+    Double { midpoint: NodeIndex<u16> },
+    /// Indicates that the target node can be computed by reflecting `inverse` across the source node.
+    Mirror { inverse: NodeIndex<u16> },
+}
+
+#[derive(Debug)]
+struct Instructions2<'a> {
+    g: DiGraph<Option<Coordinates>, Edge, u16>,
+    nodes: AHashMap<&'a str, NodeIndex<u16>>,
+}
+
+impl Instructions2<'_> {
+    fn normalize(&mut self) {
+        for idx in self.g.node_indices() {
+            self.coordinates_of_idx(idx);
+        }
+    }
+
+    fn coordinates_of(&mut self, point: &str) -> Option<Coordinates> {
+        self.nodes
+            .get(point)
+            .copied()
+            .and_then(|idx| self.coordinates_of_idx(idx))
+    }
+
+    fn coordinates_of_idx(&mut self, point: NodeIndex<u16>) -> Option<Coordinates> {
+        if let Some(coords) = self.g[point] {
+            // Node already has coordinates
+            return Some(coords);
+        };
+
+        let mut bfs = Bfs::new(&self.g, point);
+        while let Some(idx) = bfs.next(Reversed(&self.g)) {
+            let Some(coords) = self.g[idx] else {
+                continue;
+            };
+
+            let mut edges = self.g.neighbors(idx).detach();
+            while let Some((edge, target)) = edges.next(&self.g) {
+                if self.g[target].is_some() {
+                    continue;
+                };
+
+                match self.g[edge] {
+                    Edge::Relative { x, y } => self.g[target] = Some(coords.offset(x, y)),
+                    Edge::Between { opposite } => {
+                        let Some(opposite_coords) = self.g[opposite] else {
+                            continue;
+                        };
+
+                        self.g[target] = Some(coords.between(opposite_coords))
+                    }
+                    Edge::Double { midpoint } => {
+                        let Some(midpoint_coords) = self.g[midpoint] else {
+                            continue;
+                        };
+
+                        self.g[target] = Some(coords.double(midpoint_coords));
+                    }
+                    Edge::Mirror { inverse } => {
+                        let Some(inverse_coords) = self.g[inverse] else {
+                            continue;
+                        };
+
+                        self.g[target] = Some(coords.mirror(inverse_coords));
+                    }
+                };
+
+                if target == point {
+                    // We just set the coordinates here, otherwise we continue'd
+                    return self.g[target];
+                }
+
+                bfs.stack.push_back(target);
+            }
+        }
+
+        self.g[point]
+    }
+}
+
+impl<'a> TryFromStr<'a> for Instructions2<'a> {
+    type Err = Report;
+
+    fn try_from_str(s: &'a str) -> Result<Self> {
+        s.lines().map(Point::try_from_str).collect()
+    }
+}
+
+impl<'a> FromIterator<Point<'a>> for Instructions2<'a> {
+    fn from_iter<I: IntoIterator<Item = Point<'a>>>(iter: I) -> Self {
+        let mut nodes = AHashMap::default();
+        let mut g = Graph::default();
+
+        let mut get_or_insert_node = |g: &mut DiGraph<Option<Coordinates>, Edge, u16>,
+                                      name: &'a str| {
+            *nodes.entry(name).or_insert_with(|| g.add_node(None))
+        };
+
+        for p in iter {
+            let idx = get_or_insert_node(&mut g, p.name);
+
+            match p.position {
+                Position::Absolute(coords) => g[idx] = Some(coords),
+                Position::Offset {
+                    from,
+                    distance: (x, y),
+                } => {
+                    let from_idx = get_or_insert_node(&mut g, from);
+                    g.add_edge(from_idx, idx, Edge::Relative { x, y });
+                    g.add_edge(idx, from_idx, Edge::Relative { x: -x, y: -y });
+                }
+                Position::Between(a, b) => {
+                    let a_idx = get_or_insert_node(&mut g, a);
+                    let b_idx = get_or_insert_node(&mut g, b);
+
+                    g.add_edge(a_idx, b_idx, Edge::Double { midpoint: idx });
+                    g.add_edge(b_idx, a_idx, Edge::Double { midpoint: idx });
+
+                    g.add_edge(a_idx, idx, Edge::Between { opposite: b_idx });
+                    g.add_edge(b_idx, idx, Edge::Between { opposite: a_idx });
+
+                    g.add_edge(idx, a_idx, Edge::Mirror { inverse: b_idx });
+                    g.add_edge(idx, b_idx, Edge::Mirror { inverse: a_idx });
+                }
+            }
+        }
+
+        Self { g, nodes }
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
 enum Position<'a> {
     Absolute(Coordinates),
     Offset {
-        to: &'a str,
+        from: &'a str,
         distance: (isize, isize),
     },
     Between(&'a str, &'a str),
@@ -64,7 +211,7 @@ impl<'a> TryFromStr<'a> for Position<'a> {
                 .ok_or_eyre("expected ',' in coordinate pair")?;
 
             Ok(Self::Offset {
-                to,
+                from: to,
                 distance: (x.parse()?, y.parse()?),
             })
         }
@@ -87,104 +234,7 @@ impl<'a> TryFromStr<'a> for Point<'a> {
         Ok(Self { name, position })
     }
 }
-
-#[derive(Debug)]
-struct Instructions<'a> {
-    absolute: AHashMap<&'a str, Coordinates>,
-    relative: AHashMap<&'a str, Position<'a>>,
-}
-
-impl<'a> TryFromStr<'a> for Instructions<'a> {
-    type Err = Report;
-
-    fn try_from_str(s: &'a str) -> Result<Self> {
-        s.lines().map(Point::try_from_str).collect()
-    }
-}
-
-impl<'a> FromIterator<Point<'a>> for Instructions<'a> {
-    fn from_iter<I: IntoIterator<Item = Point<'a>>>(iter: I) -> Self {
-        let mut absolute = AHashMap::default();
-        let mut relative = AHashMap::default();
-
-        for Point { name, position } in iter {
-            match position {
-                Position::Absolute(coords) => {
-                    absolute.insert(name, coords);
-                }
-                pos => {
-                    relative.insert(name, pos);
-                }
-            }
-        }
-
-        Self { absolute, relative }
-    }
-}
-
-impl Instructions<'_> {
-    fn normalize(&mut self) {
-        let mut unnormalizable = vec![];
-
-        while let Some(&point) = self
-            .relative
-            .keys()
-            .find(|point| !unnormalizable.contains(*point))
-        {
-            if self.coordinates_of(point).is_err() {
-                unnormalizable.push(point);
-            }
-        }
-    }
-
-    fn coordinates_of(&mut self, point: &str) -> Result<Option<Coordinates>> {
-        // TODO: this is kind of wasteful because it computes more than the strictly necessary
-        // points. Ideally, we'd do a kind of pointer-chasing from the target point through the
-        // graph of connected locations instead of just sweeping through the whole map.
-        while self.relative.contains_key(point) {
-            let len_before = self.relative.len();
-
-            self.relative.retain(|name, position| match *position {
-                Position::Absolute(coords) => {
-                    self.absolute.insert(name, coords);
-                    false
-                }
-                Position::Offset {
-                    to,
-                    distance: (x, y),
-                } => {
-                    let Some(&coords) = self.absolute.get(to) else {
-                        return true;
-                    };
-
-                    self.absolute.insert(name, coords.offset(x, y));
-                    false
-                }
-                Position::Between(a, b) => {
-                    let Some(&a_coords) = self.absolute.get(a) else {
-                        return true;
-                    };
-
-                    let Some(&b_coords) = self.absolute.get(b) else {
-                        return true;
-                    };
-
-                    self.absolute.insert(name, a_coords.between(b_coords));
-                    false
-                }
-            });
-
-            if self.relative.len() == len_before {
-                // not making any progress
-                return Err(eyre!("unable to normalize \"{point}\""));
-            }
-        }
-
-        Ok(self.absolute.get(point).copied())
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 struct Coordinates(isize, isize);
 
 impl Coordinates {
@@ -197,6 +247,17 @@ impl Coordinates {
         let y = (self.1 + other.1) / 2;
 
         Self(x, y)
+    }
+
+    fn double(self, midpoint: Coordinates) -> Self {
+        let diff_x = midpoint.0 - self.0;
+        let diff_y = midpoint.1 - self.1;
+
+        Self(self.0 + diff_x * 2, self.1 + diff_y * 2)
+    }
+
+    fn mirror(self, inverse: Coordinates) -> Self {
+        inverse.double(self)
     }
 }
 
@@ -221,10 +282,9 @@ D is between E and B";
 
     let expected = Coordinates(10185, 13797);
     let actual = INPUT
-        .try_parse::<Instructions>()
+        .try_parse::<Instructions2>()
         .unwrap()
         .coordinates_of("SHOVEL")
-        .unwrap()
         .unwrap();
 
     assert_eq!(expected, actual);
